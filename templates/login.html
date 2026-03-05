@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>login page</title>
+</head>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<body>
+    <h2>login page</h2>
+
+    <form action="/login" method="POST">
+        <label>Username</label>
+        <input type="text" name="username"><br><br>
+
+        <label>password</label>
+        <input type="password" name="password" id="password"> <br><br>
+
+        <button type="button" onclick="togglePassword()">Show</button>
+        <button type="submit">login</button>
+    </form>
+    <script>
+        function togglePassword() {
+            const input = document.getElementById("password");
+            const btn = event.target;
+
+            if (input.type === "password") {
+                input.type = "text";
+                btn.textContent = "Hide";
+            } else {
+                input.type = "password";
+                btn.textContent = "Show";
+            }
+        }
+    </script>
+</body>
+</html>
